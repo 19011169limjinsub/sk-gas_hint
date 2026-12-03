@@ -1,0 +1,8 @@
+{
+  "name": "SK가스 울산 지허브(G-Hub) · PDH 디지털트윈 통합 플랫폼 v2.0",
+  "description": "SK가스 울산 지허브(G-Hub) 및 PDH 석유화학 플랜트를 위한 ERP·APS·MES·SCADA·3D 폐루프 디지털트윈 통합 운영 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

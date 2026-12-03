@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F1F3F6;
+    color: #111827;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hatched pattern for APS maintenance window blocks */
+.gantt-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.28) 6px,
+    rgba(15, 23, 42, 0.14) 6px,
+    rgba(15, 23, 42, 0.14) 12px
+  );
+}
+
+/* SCADA P&ID Fluid Flow Animation */
+@keyframes scada-pipe-flow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.scada-flow {
+  animation-name: scada-pipe-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes scada-flare-flicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scaleY(1.12) scaleX(0.92);
+    opacity: 1;
+  }
+}
+
+.scada-flare {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: scada-flare-flicker 0.9s ease-in-out infinite;
+}
+
+@keyframes scada-smoke-drift {
+  0% {
+    transform: translate(0, 0) scale(0.85);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(16px, -22px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.scada-smoke-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scada-smoke-drift 2.8s ease-out infinite;
+}
+
+.scada-smoke-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scada-smoke-drift 2.8s ease-out 1.4s infinite;
+}
+
+/* Industrial DCS Range Slider */
+.scada-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 2px;
+  background: #4B5563;
+  border: 1px solid #1F2937;
+  outline: none;
+  cursor: pointer;
+}
+
+.scada-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #E5E7EB 0%, #9CA3AF 100%);
+  border: 1px solid #374151;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.scada-slider::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #E5E7EB 0%, #9CA3AF 100%);
+  border: 1px solid #374151;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
